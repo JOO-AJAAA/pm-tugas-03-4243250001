@@ -1,5 +1,6 @@
 import 'dart:io';
 
+// 1. Fungsi konversi nilai huruf ke bobot menggunakan Map/switch
 double bobot(String huruf) {
   const Map<String, double> skalaNilai = {
     'A': 4.0,
@@ -16,6 +17,7 @@ double bobot(String huruf) {
   return skalaNilai[nilaiKapital]!;
 }
 
+// Fungsi validasi input SKS (melempar exception jika tidak valid)
 int validasiSks(String inputSks) {
   final sks = int.tryParse(inputSks.trim());
   if (sks == null || sks < 1 || sks > 6) {
@@ -24,6 +26,7 @@ int validasiSks(String inputSks) {
   return sks;
 }
 
+// 2. Fungsi menghitung IP menggunakan fold
 double hitungIp(List<Map<String, dynamic>> data) {
   if (data.isEmpty) return 0.0;
 
@@ -36,6 +39,7 @@ double hitungIp(List<Map<String, dynamic>> data) {
   return totalMutu / totalSks;
 }
 
+// 3. Fungsi menentukan predikat berdasarkan IP
 String predikat(double ip) {
   if (ip >= 3.51) return 'Dengan Pujian';
   if (ip >= 3.01) return 'Sangat Memuaskan';
@@ -44,6 +48,7 @@ String predikat(double ip) {
   return 'Kurang';
 }
 
+// 4. Fungsi mencetak KHS dengan parameter bernama {bool urutkan}
 void cetakKhs(List<Map<String, dynamic>> data, {bool urutkan = false}) {
   if (data.isEmpty) {
     print('\nTidak ada data mata kuliah yang dimasukkan.');
@@ -116,5 +121,5 @@ void main() {
     }
   }
 
-  cetakKhs(daftarMk, urutkan: true);
+  cetakKhs(daftarMk, urutkan: false);
 }
